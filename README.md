@@ -1,44 +1,34 @@
 # herdr-agent-ops-starter
 
-Starter templates for running multiple AI coding agents in parallel
-from the terminal with Herdr, backed by a 24/7 home server.
+Rules for running several AI coding agents (Claude, Codex, Copilot) in parallel
+from the terminal with Herdr.
 
-I run this setup in production at home and publish the experiment
-logs as I go. This repo is the free starter; the full playbook
-(configs, routing tables, measurement and kill/keep rules) is sold
-separately.
+This repo is currently just this README. It has no template files to download.
 
-## What is inside
+## Rules
 
-- Agent role templates (research / writer EN / writer JA / builder / analyst)
-- Experiment registry format: views, clicks, conversions, revenue, hours spent, effective hourly rate
-- Publishing checklist: fact check, affiliate disclosure (PR), link check, duplicate check, daily post cap
-- Language rule used in my lab:
-  - Internal agent communication: English
-  - Public content: English first, Japanese edition derived
-  - Ops reports to me (Discord): Japanese
+- The agent that writes something doesn't review it. A different agent does.
+- Reviews are numbered lists of problems. The next review checks the same numbers.
+- Agents talk to each other in English.
+- Public content is written in English first. The Japanese edition is derived from it.
 
-## My setup (verified 2026-12-20)
+## Judging an experiment after 7 days
 
-- VM `toki-ops`: AlmaLinux 9.9, 4 cores, ~8 GB RAM, 125 GB disk, home LAN, 24/7, reachable via Tailscale only
-- Herdr supervising Claude / Codex / Copilot agents in the terminal
-- Local Phi-4-mini as a translation layer so all internal agent communication stays in English
-- Miniflux (research feeds), Grafana + Postgres (measurement)
-- Daily report to Discord: experiments, status, revenue total
+- Zero views: check distribution and tracking before judging the angle.
+- Views but no clicks: change the angle once. If there are still none after 7 more days, stop.
+- Clicks but no sales: fix one thing only (page, price or funnel).
+- Sales: try 3-5 variants of the same angle.
 
-## How I judge experiments
+## Setup
 
-- Day 7 with zero response: retire
-- Clicks but zero conversions: improve once
-- Conversions: expand the winning angle into 3-5 variants
-- Scale only after something sells. No mass posting.
+- Claude, Codex and Copilot, supervised in the terminal with Herdr
+- A local Phi-4-mini model as a translation layer
 
-## Roadmap
+## Paid pack
 
-- [ ] $9 prompt pack for CLI multi-agent workflows
-- [ ] $19 home-server AI ops kit
-- [ ] $39 full playbook (translation layer + measurement + rules)
+[Multi-Agent Prompt Pack for CLI Workflows](https://tokiagents.gumroad.com/l/jwkuru) ($9).
+The prompts are in English.
 
 ## 日本語版
 
-日本語版READMEは `README.ja.md` を参照。
+日本語版は [README.ja.md](README.ja.md) にあります。
